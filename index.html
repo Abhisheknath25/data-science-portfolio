@@ -4,7 +4,12 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abhishek Nath - 3D Portfolio</title>
+    <title>Abhishek Nath | Data Science & Machine Learning</title>
+    <meta name="description" content="Abhishek Nath — Computer Science graduate focused on Data Science, Machine Learning, Python, SQL, and practical ML projects." />
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Abhishek Nath | Data Science & Machine Learning" />
+    <meta property="og:description" content="Abhishek Nath — Computer Science graduate focused on Data Science, Machine Learning, Python, SQL, and practical ML projects." />
+    <meta property="og:type" content="website" />
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,9 +24,11 @@
       <nav class="navbar glass-panel">
         <div class="logo">AN.</div>
         <ul class="nav-links">
+          <li><a href="#hero">Home</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#education">Education</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
       </nav>
@@ -30,12 +37,14 @@
         <div class="hero-content glass-panel fade-in">
           <p class="greeting">Hi, my name is</p>
           <h1 class="name">Abhishek Nath.</h1>
-          <h2 class="tagline">I build things for the future.</h2>
+          <h2 class="tagline">Data Science & Machine Learning Enthusiast</h2>
           <p class="description">
-            I'm a Data Science student and Developer exploring Artificial Intelligence and Machine Learning. 
-            I love finding innovative solutions using modern technology.
+            Building practical machine learning solutions with Python, SQL, and data-driven techniques.
           </p>
-          <a href="#projects" class="btn primary-btn">Check out my work</a>
+          <div class="hero-buttons" style="display:flex; gap:15px; margin-top:20px;">
+            <a href="#projects" class="btn primary-btn">View Projects</a>
+            <a href="#contact" class="btn primary-btn">Contact Me</a>
+          </div>
         </div>
       </section>
 
@@ -44,8 +53,13 @@
           <h2 class="section-title">About Me</h2>
           <div class="about-content">
             <div class="about-text">
-              <p>Hello! I'm Abhishek Nath, a highly motivated and detail-oriented professional with a passion for building innovative solutions using Data Science and Machine Learning.</p>
-              <p>My journey into AI started with a deep curiosity about how data can solve real-world problems. Today, I'm actively exploring advanced analytics and deep learning architectures to push boundaries.</p>
+              <p>I'm a Computer Science graduate focused on Data Science and Machine Learning. I work with Python, SQL, Pandas, NumPy, and Scikit-learn to clean and analyze data, build machine learning models, and evaluate their performance. I've built practical projects in fraud detection, house price prediction, movie recommendation, NLP, and computer vision. I'm currently looking for opportunities to apply my data science and machine learning skills to real-world problems.</p>
+              
+              <div class="looking-for-card glass-panel" style="margin-top: 30px; padding: 25px; border-color: var(--accent-color);">
+                <h3 style="margin-bottom: 15px; font-size: 1.3rem; color: var(--accent-color);">Currently Looking For</h3>
+                <p style="font-weight: 600; color: #fff; margin-bottom: 10px;">Data Science Intern | Machine Learning Intern | AI/ML Intern</p>
+                <p style="font-size: 1rem;">Looking for opportunities where I can work with real-world data, build machine learning models, and continue developing my practical skills.</p>
+              </div>
             </div>
             <div class="about-image">
               <img src="./assets/profile.jpg" alt="Abhishek Nath" class="profile-pic" />
@@ -73,10 +87,22 @@
         </div>
       </section>
 
+      <section id="education" class="education-section">
+        <div class="section-container glass-panel fade-in">
+          <h2 class="section-title">Education</h2>
+          <div class="education-content" style="display: flex; flex-direction: column; gap: 10px;">
+            <h3 style="font-size: 1.5rem; color: #ccd6f6;">Bachelor of Technology — Computer Science & Engineering</h3>
+            <p style="font-size: 1.2rem; color: var(--accent-color); font-weight: 600;">Srinix College of Engineering, Balasore, Odisha</p>
+            <p style="font-size: 1.1rem; color: var(--text-secondary);">Biju Patnaik University of Technology, Rourkela, Odisha</p>
+            <p style="font-size: 1.1rem; color: var(--text-secondary);">Graduation: 2026</p>
+          </div>
+        </div>
+      </section>
+
       <section id="contact" class="contact-section">
         <div class="section-container glass-panel fade-in">
-          <h2 class="section-title">Get In Touch</h2>
-          <p class="contact-desc">Although I'm currently focused on my studies and expanding my ML knowledge, my inbox is always open. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+          <h2 class="section-title">Let's Connect</h2>
+          <p class="contact-desc">I'm currently looking for Data Science, Machine Learning, and AI/ML internship opportunities. If you're hiring or would like to discuss a project, feel free to connect with me.</p>
           
           <div class="contact-links" id="contact-links">
             <!-- Injected by JS -->

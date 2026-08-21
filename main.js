@@ -11,14 +11,40 @@ initScene();
 
 // 1. Populate Skills
 const skillsGrid = document.getElementById('skills-grid');
-skills.forEach(skill => {
-  const card = document.createElement('div');
-  card.className = 'skill-card';
-  card.innerHTML = `
-    <img src="${skill.logoUrl}" alt="${skill.name}" style="width:40px; height:40px; object-fit:contain;" />
-    <span>${skill.name}</span>
-  `;
-  skillsGrid.appendChild(card);
+Object.entries(skills).forEach(([category, categorySkills]) => {
+  const categoryWrapper = document.createElement('div');
+  categoryWrapper.className = 'skill-category';
+  
+  const categoryTitle = document.createElement('h3');
+  categoryTitle.className = 'skill-category-title';
+  categoryTitle.innerText = category;
+  
+  const categoryGrid = document.createElement('div');
+  categoryGrid.className = 'skill-category-grid';
+  
+  categorySkills.forEach(skill => {
+    const card = document.createElement('div');
+    card.className = 'skill-card';
+    
+    let logoHtml = '';
+    if (skill.logoUrl) {
+      logoHtml = `<img src="${skill.logoUrl}" alt="${skill.name}" style="width:40px; height:40px; object-fit:contain;" />`;
+    } else if (skill.svg) {
+      logoHtml = `<div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; color: var(--accent-color);">${skill.svg}</div>`;
+    } else {
+      logoHtml = `<div style="width:40px; height:40px; display:flex; align-items:center; justify-content:center; border-radius: 8px; background: rgba(100, 255, 218, 0.1); color: var(--accent-color); font-weight:bold; font-size: 1rem; border: 1px solid var(--accent-color);">#</div>`;
+    }
+
+    card.innerHTML = `
+      ${logoHtml}
+      <span>${skill.name}</span>
+    `;
+    categoryGrid.appendChild(card);
+  });
+  
+  categoryWrapper.appendChild(categoryTitle);
+  categoryWrapper.appendChild(categoryGrid);
+  skillsGrid.appendChild(categoryWrapper);
 });
 
 // 2. Populate Projects
@@ -28,6 +54,8 @@ projects.forEach(project => {
   pCard.className = 'project-card';
   
   const techString = project.tech.map(t => `<span>${t}</span>`).join('');
+  const highlightsString = project.highlights ? `<ul class="project-highlights">${project.highlights.map(h => `<li>${h}</li>`).join('')}</ul>` : '';
+  const demoLink = project.demo ? `<a href="${project.demo}" target="_blank" class="btn primary-btn demo-btn">Live Demo</a>` : '';
 
   pCard.innerHTML = `
     <div class="project-image-wrapper">
@@ -37,12 +65,14 @@ projects.forEach(project => {
       <h3 class="project-title">${project.title}</h3>
       <div class="project-desc">
         <p>${project.description}</p>
+        ${highlightsString}
       </div>
       <div class="project-tech">
         ${techString}
       </div>
       <div class="project-links">
         <a href="${project.github}" target="_blank" class="btn primary-btn">GitHub</a>
+        ${demoLink}
       </div>
     </div>
   `;
